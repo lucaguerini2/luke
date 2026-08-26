@@ -43,12 +43,13 @@ p{ color:var(--cream-70); }
 .site-header{
   position:sticky; top:0; z-index:100;
   display:flex; align-items:center; justify-content:space-between;
-  padding:20px 48px;
+  padding:14px 48px;
   background:rgba(10,10,10,.85);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--cream-15);
 }
-.logo{ font-size:20px; letter-spacing:.05em; }
+.logo{ font-size:20px; letter-spacing:.05em; display:flex; align-items:center; gap:10px; }
+.logo img{ height:88px; width:auto; display:block; }
 .main-nav{ display:flex; gap:36px; }
 .main-nav a{
   font-size:13px; letter-spacing:.1em; text-transform:uppercase;
