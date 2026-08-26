@@ -9,14 +9,20 @@ load_dotenv(Path(__file__).parent / ".env")
 
 from flask import Flask, request, jsonify, session, send_from_directory, abort
 
-from db import get_db, init_db, COLUMNS
+from db import get_db, init_db, COLUMNS, REVIEW_COLUMNS
 from emails import (
     send_email,
     owner_notification_email,
     client_receipt_email,
     client_confirmed_email,
     client_rejected_email,
+    owner_review_notification_email,
 )
+
+ITALIAN_MONTHS = [
+    "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+    "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
+]
 
 ROOT = Path(__file__).parent.parent
 
@@ -122,6 +128,58 @@ def create_booking():
 
 
 # ---------------------------------------------------------------------------
+# API pubblica — recensioni
+# ---------------------------------------------------------------------------
+
+@app.route("/api/reviews", methods=["GET"])
+def list_public_reviews():
+    conn = get_db()
+    rows = conn.execute(
+        "SELECT nome, rating, testo, review_date FROM reviews WHERE status = 'approved' ORDER BY id DESC"
+    ).fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
+
+@app.route("/api/reviews", methods=["POST"])
+def create_review():
+    data = request.get_json(force=True, silent=True) or {}
+    nome = (data.get("nome") or "").strip()
+    testo = (data.get("testo") or "").strip()
+    try:
+        rating = int(data.get("rating"))
+    except (TypeError, ValueError):
+        rating = 0
+
+    if not nome or not testo or rating < 1 or rating > 5:
+        return jsonify({"error": "Campi mancanti o non validi"}), 400
+
+    now = datetime.utcnow()
+    review_date = f"{ITALIAN_MONTHS[now.month - 1]} {now.year}"
+
+    conn = get_db()
+    cur = conn.execute(
+        "INSERT INTO reviews (created_at, status, nome, rating, testo, review_date) VALUES (?,?,?,?,?,?)",
+        (now.isoformat(), "pending", nome, rating, testo, review_date),
+    )
+    conn.commit()
+    review_id = cur.lastrowid
+    conn.close()
+
+    admin_url = request.url_root.rstrip("/") + "/admin"
+    if OWNER_EMAIL:
+        send_email(
+            OWNER_EMAIL,
+            f"Nuova recensione da approvare — {nome}",
+            owner_review_notification_email(
+                {"nome": nome, "rating": rating, "testo": testo}, admin_url
+            ),
+        )
+
+    return jsonify({"ok": True, "id": review_id}), 201
+
+
+# ---------------------------------------------------------------------------
 # API admin — login e gestione prenotazioni
 # ---------------------------------------------------------------------------
 
@@ -192,6 +250,53 @@ def update_booking(booking_id):
 def delete_booking(booking_id):
     conn = get_db()
     conn.execute("DELETE FROM bookings WHERE id = ?", (booking_id,))
+    conn.commit()
+    conn.close()
+    return jsonify({"ok": True})
+
+
+# ---------------------------------------------------------------------------
+# API admin — gestione recensioni
+# ---------------------------------------------------------------------------
+
+@app.route("/api/admin/reviews", methods=["GET"])
+@require_admin
+def list_admin_reviews():
+    conn = get_db()
+    rows = conn.execute("SELECT * FROM reviews ORDER BY id DESC").fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
+
+@app.route("/api/admin/reviews/<int:review_id>", methods=["PATCH"])
+@require_admin
+def update_review(review_id):
+    data = request.get_json(force=True, silent=True) or {}
+    conn = get_db()
+    row = conn.execute("SELECT * FROM reviews WHERE id = ?", (review_id,)).fetchone()
+    if not row:
+        conn.close()
+        return jsonify({"error": "not found"}), 404
+
+    updates = {k: data[k] for k in REVIEW_COLUMNS if k in data}
+    if updates:
+        set_clause = ", ".join(f"{k} = ?" for k in updates)
+        conn.execute(
+            f"UPDATE reviews SET {set_clause} WHERE id = ?",
+            (*updates.values(), review_id),
+        )
+        conn.commit()
+
+    updated = conn.execute("SELECT * FROM reviews WHERE id = ?", (review_id,)).fetchone()
+    conn.close()
+    return jsonify(dict(updated))
+
+
+@app.route("/api/admin/reviews/<int:review_id>", methods=["DELETE"])
+@require_admin
+def delete_review(review_id):
+    conn = get_db()
+    conn.execute("DELETE FROM reviews WHERE id = ?", (review_id,))
     conn.commit()
     conn.close()
     return jsonify({"ok": True})

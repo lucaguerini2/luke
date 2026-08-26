@@ -242,31 +242,36 @@
       <span class="stars">★★★★★</span>
       <span class="rating-label">5.0 · Google Reviews</span>
     </div>
-    <div class="reviews-grid">
-      <div class="review-card">
-        <span class="stars">★★★★★</span>
-        <p>"Un'esperienza indimenticabile. Luca ha trasformato la nostra cena di anniversario in qualcosa di straordinario. Ogni piatto raccontava una storia."</p>
-        <span class="review-name">Alessandra M.</span>
-        <span class="review-date">Gennaio 2025</span>
-      </div>
-      <div class="review-card">
-        <span class="stars">★★★★★</span>
-        <p>"Professionalità al top e cucina da ristorante stellato direttamente a casa nostra. Ospiti rimasti senza parole. Lo richiameremo sicuramente."</p>
-        <span class="review-name">Marco &amp; Silvia</span>
-        <span class="review-date">Dicembre 2024</span>
-      </div>
-      <div class="review-card">
-        <span class="stars">★★★★★</span>
-        <p>"La masterclass è stata incredibile — tecnica impeccabile, spiegazioni chiare, e alla fine abbiamo mangiato benissimo. Consigliatissimo."</p>
-        <span class="review-name">Francesca B.</span>
-        <span class="review-date">Novembre 2024</span>
-      </div>
-      <div class="review-card">
-        <span class="stars">★★★★★</span>
-        <p>"Menu degustazione di 7 portate preparato con ingredienti di stagione eccezionali. Luca sa come sorprendere senza mai esagerare."</p>
-        <span class="review-name">Roberto L.</span>
-        <span class="review-date">Ottobre 2024</span>
-      </div>
+    <div class="reviews-grid" id="reviews-grid">
+      <p class="bookings-empty">Caricamento recensioni...</p>
+    </div>
+
+    <div class="review-form-wrap">
+      <h3 class="review-form-title">Lascia la tua recensione</h3>
+      <p class="review-form-note">Verrà pubblicata dopo una verifica.</p>
+      <form id="review-form" class="review-form">
+        <div class="field">
+          <label for="rv-nome">Nome</label>
+          <input type="text" id="rv-nome" name="nome" placeholder="Il tuo nome" required>
+        </div>
+        <div class="field">
+          <label>Valutazione</label>
+          <div class="star-picker" id="star-picker">
+            <button type="button" class="star-btn" data-value="1">★</button>
+            <button type="button" class="star-btn" data-value="2">★</button>
+            <button type="button" class="star-btn" data-value="3">★</button>
+            <button type="button" class="star-btn" data-value="4">★</button>
+            <button type="button" class="star-btn" data-value="5">★</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rv-testo">Recensione</label>
+          <textarea id="rv-testo" name="testo" rows="4" placeholder="Raccontaci la tua esperienza..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid">Invia Recensione</button>
+        <p id="review-success" class="review-success" hidden>Grazie! La tua recensione sarà pubblicata dopo una verifica.</p>
+        <p id="review-error" class="review-error" hidden>Seleziona una valutazione e compila tutti i campi.</p>
+      </form>
     </div>
   </section>
 
@@ -326,5 +331,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="reviews.js"></script>
 </body>
 </html>

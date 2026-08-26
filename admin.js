@@ -33,6 +33,7 @@
     dashboardView.hidden = false;
     btnLogout.hidden = false;
     loadBookings();
+    loadReviews();
   }
 
   async function checkAuth() {
@@ -82,6 +83,17 @@
       tab.classList.add('active');
       statusFilter = tab.dataset.status;
       renderList();
+    });
+  });
+
+  // ---- View switch (Prenotazioni / Recensioni) ----
+  document.querySelectorAll('.view-tabs .filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.view-tabs .filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.view;
+      document.getElementById('bookings-panel-view').hidden = target !== 'bookings-panel-view';
+      document.getElementById('reviews-panel-view').hidden = target !== 'reviews-panel-view';
     });
   });
 
@@ -305,6 +317,98 @@
     closeEdit();
     await loadBookings();
   });
+
+  // ---- Reviews ----
+  let reviews = [];
+  let reviewStatusFilter = 'all';
+  const reviewsListEl = document.getElementById('reviews-admin-list');
+  const REVIEW_STATUS_LABEL = { pending: 'In attesa', approved: 'Approvata', rejected: 'Rifiutata' };
+
+  async function loadReviews() {
+    try {
+      const res = await api('/api/admin/reviews');
+      reviews = await res.json();
+      renderReviewsList();
+    } catch (err) {
+      /* handled by api() redirect to login */
+    }
+  }
+
+  document.querySelectorAll('#review-status-tabs .filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#review-status-tabs .filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      reviewStatusFilter = tab.dataset.status;
+      renderReviewsList();
+    });
+  });
+
+  function renderReviewsList() {
+    let items = reviews;
+    if (reviewStatusFilter !== 'all') items = items.filter(r => r.status === reviewStatusFilter);
+
+    if (!items.length) {
+      reviewsListEl.innerHTML = '<p class="bookings-empty">Nessuna recensione da mostrare.</p>';
+      return;
+    }
+
+    reviewsListEl.innerHTML = '';
+    items.forEach(r => reviewsListEl.appendChild(renderReviewCard(r)));
+  }
+
+  function renderReviewCard(r) {
+    const card = document.createElement('div');
+    card.className = 'booking-card';
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+
+    card.innerHTML = `
+      <div class="booking-card-head">
+        <div>
+          <span class="booking-name">${escapeHtml(r.nome)}</span>
+          <span class="status-badge status-${r.status === 'approved' ? 'confirmed' : r.status}">${REVIEW_STATUS_LABEL[r.status] || r.status}</span>
+        </div>
+        <span class="booking-date">${escapeHtml(r.review_date || '')}</span>
+      </div>
+      <div class="review-stars-admin">${stars}</div>
+      <p class="review-text-admin">"${escapeHtml(r.testo)}"</p>
+      <div class="booking-actions"></div>
+    `;
+
+    const actions = card.querySelector('.booking-actions');
+
+    if (r.status !== 'approved') {
+      const approve = document.createElement('button');
+      approve.className = 'btn btn-solid btn-sm';
+      approve.textContent = 'Approva';
+      approve.addEventListener('click', () => updateReviewStatus(r.id, 'approved'));
+      actions.appendChild(approve);
+    }
+    if (r.status !== 'rejected') {
+      const reject = document.createElement('button');
+      reject.className = 'btn btn-outline btn-sm';
+      reject.textContent = 'Rifiuta';
+      reject.addEventListener('click', () => updateReviewStatus(r.id, 'rejected'));
+      actions.appendChild(reject);
+    }
+    const del = document.createElement('button');
+    del.className = 'btn btn-outline btn-sm btn-danger';
+    del.textContent = 'Elimina';
+    del.addEventListener('click', () => deleteReview(r.id));
+    actions.appendChild(del);
+
+    return card;
+  }
+
+  async function updateReviewStatus(id, status) {
+    await api(`/api/admin/reviews/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+    await loadReviews();
+  }
+
+  async function deleteReview(id) {
+    if (!confirm('Eliminare definitivamente questa recensione?')) return;
+    await api(`/api/admin/reviews/${id}`, { method: 'DELETE' });
+    await loadReviews();
+  }
 
   checkAuth();
 })();

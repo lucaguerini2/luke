@@ -36,7 +36,12 @@
     <span class="section-label">— Pannello</span>
     <h1 class="section-title">Le tue<br><span class="italic">prenotazioni</span></h1>
 
-    <div class="admin-layout">
+    <div class="view-tabs">
+      <button type="button" class="filter-tab active" data-view="bookings-panel-view">Prenotazioni</button>
+      <button type="button" class="filter-tab" data-view="reviews-panel-view">Recensioni</button>
+    </div>
+
+    <div id="bookings-panel-view" class="admin-layout">
       <!-- Calendar -->
       <div class="calendar-card">
         <div class="calendar-head">
@@ -67,6 +72,18 @@
         <div id="bookings-list" class="bookings-list">
           <p class="bookings-empty">Caricamento...</p>
         </div>
+      </div>
+    </div>
+
+    <div id="reviews-panel-view" class="reviews-panel" hidden>
+      <div class="filter-tabs" id="review-status-tabs">
+        <button class="filter-tab active" data-status="all">Tutte</button>
+        <button class="filter-tab" data-status="pending">In attesa</button>
+        <button class="filter-tab" data-status="approved">Approvate</button>
+        <button class="filter-tab" data-status="rejected">Rifiutate</button>
+      </div>
+      <div id="reviews-admin-list" class="bookings-list">
+        <p class="bookings-empty">Caricamento...</p>
       </div>
     </div>
   </section>

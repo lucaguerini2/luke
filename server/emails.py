@@ -130,3 +130,21 @@ def client_rejected_email(b):
         f"Scrivimi pure per valutare date alternative — sarà un piacere trovare una soluzione insieme.",
         _details_table(b),
     )
+
+
+def owner_review_notification_email(review, admin_url=None):
+    stars = "★" * int(review.get("rating", 0)) + "☆" * (5 - int(review.get("rating", 0)))
+    body = f"""
+    <div style="border:1px solid #eee;border-radius:6px;padding:20px;">
+      <div style="color:{GOLD};font-size:16px;letter-spacing:2px;margin-bottom:10px;">{stars}</div>
+      <p style="color:#333;font-size:15px;font-style:italic;margin:0 0 14px;">"{review.get('testo')}"</p>
+      <p style="color:#555;font-size:14px;margin:0;"><strong>{review.get('nome')}</strong></p>
+    </div>
+    """
+    return _wrapper(
+        "Nuova recensione da approvare",
+        f"Hai ricevuto una nuova recensione sul sito. Non comparirà pubblicamente finché non la approvi dal pannello.",
+        body,
+        cta_label="Apri il pannello recensioni" if admin_url else None,
+        cta_url=admin_url,
+    )

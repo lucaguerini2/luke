@@ -195,6 +195,23 @@ section{ padding:120px 48px; max-width:1280px; margin:0 auto; }
 .review-name{ font-size:14px; color:var(--cream); }
 .review-date{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--cream-50); }
 
+/* Review form */
+.review-form-wrap{
+  margin-top:56px; padding:36px; border:1px solid var(--cream-15); border-radius:6px;
+  max-width:560px;
+}
+.review-form-title{ font-weight:300; font-size:22px; margin-bottom:6px; }
+.review-form-note{ font-size:13px; color:var(--cream-50); margin-bottom:24px; }
+.review-form{ display:flex; flex-direction:column; gap:22px; }
+.star-picker{ display:flex; gap:8px; }
+.star-btn{
+  background:none; border:0; font-size:28px; line-height:1; cursor:pointer;
+  color:var(--cream-15); transition:color .15s;
+}
+.star-btn.active{ color:var(--gold); }
+.review-success{ color:#6fae7f; font-size:14px; margin-top:4px; }
+.review-error{ color:#e07a6b; font-size:14px; margin-top:4px; }
+
 /* Map */
 .map-section p{ max-width:60ch; margin:20px 0 40px; }
 .map-wrap{ height:420px; border-radius:4px; overflow:hidden; filter:grayscale(.3) invert(.92) contrast(.9); }
@@ -371,9 +388,12 @@ section{ padding:120px 48px; max-width:1280px; margin:0 auto; }
 .calendar-legend{ display:flex; flex-direction:column; gap:8px; margin-top:20px; font-size:12px; color:var(--cream-50); }
 .calendar-legend span{ display:flex; align-items:center; gap:8px; }
 
-.bookings-panel .filter-tabs{ margin-top:0; margin-bottom:24px; }
+.view-tabs{ display:flex; gap:12px; margin:28px 0 40px; }
+.bookings-panel .filter-tabs, .reviews-panel .filter-tabs{ margin-top:0; margin-bottom:24px; }
 .bookings-list{ display:flex; flex-direction:column; gap:16px; }
 .bookings-empty{ color:var(--cream-50); }
+.review-stars-admin{ color:var(--gold); letter-spacing:2px; margin-bottom:10px; }
+.review-text-admin{ color:var(--cream-70); font-size:15px; font-style:italic; margin-bottom:16px; }
 
 .booking-card{ border:1px solid var(--cream-15); border-radius:6px; padding:22px 24px; }
 .booking-card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
