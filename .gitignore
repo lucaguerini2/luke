@@ -1,0 +1,4 @@
+server/.env
+server/bookings.db
+server/__pycache__/
+*.pyc

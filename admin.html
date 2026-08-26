@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pannello Prenotazioni — Luca Guerini</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">L.G. <span class="admin-tag">Admin</span></a>
+  <nav class="main-nav"></nav>
+  <button id="btn-logout" class="btn btn-outline header-cta" hidden>Esci</button>
+</header>
+
+<main>
+
+  <!-- LOGIN -->
+  <section id="login-view" class="admin-login fade-in in-view">
+    <span class="section-label">— Area Riservata</span>
+    <h1 class="section-title">Pannello<br><span class="italic">Prenotazioni</span></h1>
+    <form id="login-form" class="login-form">
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="La tua password" required>
+      </div>
+      <p id="login-error" class="login-error" hidden>Password errata.</p>
+      <button type="submit" class="btn btn-solid">Accedi</button>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard-view" class="admin-dashboard" hidden>
+    <span class="section-label">— Pannello</span>
+    <h1 class="section-title">Le tue<br><span class="italic">prenotazioni</span></h1>
+
+    <div class="admin-layout">
+      <!-- Calendar -->
+      <div class="calendar-card">
+        <div class="calendar-head">
+          <button type="button" id="cal-prev" class="cal-nav">←</button>
+          <span id="cal-label">—</span>
+          <button type="button" id="cal-next" class="cal-nav">→</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <button type="button" id="cal-reset" class="link-arrow" style="margin-top:16px;" hidden>Mostra tutte le date</button>
+        <div class="calendar-legend">
+          <span><i class="dot dot-pending"></i>In attesa</span>
+          <span><i class="dot dot-confirmed"></i>Confermata</span>
+          <span><i class="dot dot-rejected"></i>Rifiutata</span>
+        </div>
+      </div>
+
+      <!-- Bookings list -->
+      <div class="bookings-panel">
+        <div class="filter-tabs" id="status-tabs">
+          <button class="filter-tab active" data-status="all">Tutte</button>
+          <button class="filter-tab" data-status="pending">In attesa</button>
+          <button class="filter-tab" data-status="confirmed">Confermate</button>
+          <button class="filter-tab" data-status="rejected">Rifiutate</button>
+        </div>
+        <div id="bookings-list" class="bookings-list">
+          <p class="bookings-empty">Caricamento...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Edit modal -->
+<div id="edit-modal" class="modal-overlay" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Modifica richiesta</h3>
+      <button type="button" id="modal-close" class="modal-close">×</button>
+    </div>
+    <form id="edit-form" class="edit-form">
+      <div class="field">
+        <label>Nome completo</label>
+        <input type="text" name="nome" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>Telefono</label>
+        <input type="tel" name="telefono">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Data inizio</label>
+          <input type="date" name="data_inizio" required>
+        </div>
+        <div class="field">
+          <label>Data fine</label>
+          <input type="date" name="data_fine">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Orario</label>
+          <input type="text" name="orario" placeholder="20:00">
+        </div>
+        <div class="field">
+          <label>Ospiti</label>
+          <input type="number" name="ospiti" min="1">
+        </div>
+      </div>
+      <div class="field">
+        <label>Luogo</label>
+        <input type="text" name="luogo" required>
+      </div>
+      <div class="field">
+        <label>Esperienza</label>
+        <input type="text" name="esperienza">
+      </div>
+      <div class="field">
+        <label>Abbinamento vini</label>
+        <input type="text" name="vini">
+      </div>
+      <div class="field">
+        <label>Restrizioni alimentari</label>
+        <input type="text" name="dieta">
+      </div>
+      <div class="field">
+        <label>Note</label>
+        <textarea name="note" rows="3"></textarea>
+      </div>
+      <div class="form-nav">
+        <button type="button" id="modal-cancel" class="btn btn-outline">Annulla</button>
+        <button type="submit" class="btn btn-solid">Salva modifiche</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

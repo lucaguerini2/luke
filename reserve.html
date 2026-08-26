@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prenota — Luca Guerini Private Chef</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">L.G.</a>
+  <nav class="main-nav">
+    <a href="index.html">The Experience</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="percorso.html">Il Percorso</a>
+    <a href="reserve.html" class="active">Reserve</a>
+  </nav>
+  <a href="reserve.html" class="btn btn-outline header-cta">Book Now</a>
+  <button class="menu-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+  <section class="reserve-section fade-in">
+    <span class="section-label">— Prenotazione</span>
+    <h1 class="section-title">L'Esperienza<br><span class="italic">Privata</span></h1>
+
+    <div class="stepper">
+      <button type="button" class="step-dot active" data-step="1"><span>1</span><small>Chi sei</small></button>
+      <div class="step-line"></div>
+      <button type="button" class="step-dot" data-step="2"><span>2</span><small>Quando e dove</small></button>
+      <div class="step-line"></div>
+      <button type="button" class="step-dot" data-step="3"><span>3</span><small>L'esperienza</small></button>
+      <div class="step-line"></div>
+      <button type="button" class="step-dot" data-step="4"><span>4</span><small>Conferma</small></button>
+    </div>
+
+    <form id="reserve-form" novalidate>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" data-step="1">
+        <div class="field">
+          <label for="f-nome">Nome completo *</label>
+          <input type="text" id="f-nome" name="nome" placeholder="Il tuo nome" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email *</label>
+          <input type="email" id="f-email" name="email" placeholder="nome@email.com" required>
+        </div>
+        <div class="field">
+          <label for="f-telefono">Telefono</label>
+          <input type="tel" id="f-telefono" name="telefono" placeholder="+39 000 000 0000">
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" data-step="2">
+        <div class="field">
+          <label for="f-data-inizio">Data di inizio *</label>
+          <input type="date" id="f-data-inizio" name="dataInizio" required>
+        </div>
+        <div class="field">
+          <label for="f-data-fine">Data di fine <small>(opzionale — per soggiorni multi-giorno)</small></label>
+          <input type="date" id="f-data-fine" name="dataFine">
+        </div>
+        <div class="field">
+          <label>Orario preferito *</label>
+          <div class="chip-group" data-name="orario">
+            <button type="button" class="chip">11:00</button>
+            <button type="button" class="chip">12:00</button>
+            <button type="button" class="chip">13:00</button>
+            <button type="button" class="chip">18:00</button>
+            <button type="button" class="chip">19:00</button>
+            <button type="button" class="chip">20:00</button>
+            <button type="button" class="chip">20:30</button>
+            <button type="button" class="chip">21:00</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Numero di ospiti *</label>
+          <div class="stepper-input">
+            <button type="button" class="step-minus">−</button>
+            <span id="guest-count">2</span>
+            <button type="button" class="step-plus">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-luogo">Luogo *</label>
+          <input type="text" id="f-luogo" name="luogo" placeholder="Indirizzo dell'evento" required>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" data-step="3">
+        <div class="field">
+          <label>Tipo di esperienza *</label>
+          <div class="option-grid" data-name="esperienza">
+            <button type="button" class="option-card">
+              <strong>Masterclass</strong>
+              <span>Esperienza educativa e conviviale, 4–8 partecipanti</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Brunch</strong>
+              <span>Esperienza conviviale dalle 11:00 — dolce e salato, 4–12 ospiti</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Cena Intima</strong>
+              <span>Per 2–6 ospiti, menu degustazione personalizzato</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Menu Degustazione</strong>
+              <span>Fino a 12 ospiti</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Buffet</strong>
+              <span>Finger food e stuzzichini per eventi di 10–30 persone</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Servizio di Catering</strong>
+              <span>Eventi aziendali, matrimoni e ricorrenze — dalla mise en place al servizio</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Chef Residence in Villa/Yacht</strong>
+              <span>Chef privato in residenza per ville, yacht e location esclusive — soggiorni multi-giorno</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Meal Prep per Atleti</strong>
+              <span>Pasti settimanali ad alto contenuto proteico, calibrati su macro e piano di allenamento — porzionati e pronti da conservare</span>
+            </button>
+            <button type="button" class="option-card">
+              <strong>Su Misura</strong>
+              <span>Parliamone — costruiremo qualcosa insieme</span>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Abbinamento vini</label>
+          <div class="chip-group" data-name="vini">
+            <button type="button" class="chip">Sì, con abbinamento vini</button>
+            <button type="button" class="chip">No, solo cibo</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-dieta">Restrizioni alimentari</label>
+          <input type="text" id="f-dieta" name="dieta" placeholder="Allergie, intolleranze, preferenze...">
+        </div>
+        <div class="field">
+          <label for="f-note">Richieste speciali</label>
+          <textarea id="f-note" name="note" rows="3" placeholder="Ricorrenze, temi, desideri particolari..."></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="form-step" data-step="4">
+        <p class="confirm-intro">Rivedi i dettagli della tua richiesta. Ti risponderò al più presto su WhatsApp o via email.</p>
+        <dl class="summary-list" id="summary-list"></dl>
+      </div>
+
+      <div class="form-nav">
+        <button type="button" id="btn-back" class="btn btn-outline" style="display:none;">← Indietro</button>
+        <button type="button" id="btn-next" class="btn btn-solid">Continua →</button>
+        <button type="submit" id="btn-submit" class="btn btn-solid" style="display:none;">Invia Richiesta</button>
+      </div>
+    </form>
+
+    <div id="form-success" class="form-success" hidden>
+      <span class="section-label">— Richiesta Pronta</span>
+      <h2 class="section-title">Grazie,<br><span class="italic">a presto.</span></h2>
+      <p id="success-note">La tua richiesta è stata inviata a Luca. Riceverai una email di riepilogo e, a breve, la conferma.</p>
+      <p class="success-alt">In alternativa puoi anche scrivermi direttamente:</p>
+      <div class="success-actions">
+        <a id="whatsapp-link" href="#" target="_blank" rel="noopener" class="btn btn-solid">Invia su WhatsApp</a>
+        <a id="email-link" href="#" class="btn btn-outline">Invia via Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="ticker footer-ticker">
+    <div class="ticker-track">
+      <span>AVAILABLE FOR PRIVATE EVENTS · CENA A DOMICILIO · TASTING MENUS · COOKING MASTERCLASS · MEAL PREP ATLETI · AVAILABILITY&nbsp;·&nbsp;</span>
+      <span>AVAILABLE FOR PRIVATE EVENTS · CENA A DOMICILIO · TASTING MENUS · COOKING MASTERCLASS · MEAL PREP ATLETI · AVAILABILITY&nbsp;·&nbsp;</span>
+      <span>AVAILABLE FOR PRIVATE EVENTS · CENA A DOMICILIO · TASTING MENUS · COOKING MASTERCLASS · MEAL PREP ATLETI · AVAILABILITY&nbsp;·&nbsp;</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="milan-clock">MILAN --:--</span>
+    <a href="https://instagram.com/lucaguerini.i" target="_blank" rel="noopener">@lucaguerini.i</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="reserve.js"></script>
+</body>
+</html>
