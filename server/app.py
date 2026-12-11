@@ -61,8 +61,17 @@ def admin_page():
     return send_from_directory(ROOT, "admin.html")
 
 
+@app.route("/progetto-ue")
+def eu_project_page():
+    return send_from_directory(ROOT, "progetto-ue.html")
+
+
 @app.route("/<path:filename>")
 def static_files(filename):
+    parts = Path(filename).parts
+    # Il codice del server e i file nascosti non devono essere scaricabili
+    if parts[0] == "server" or any(p.startswith(".") for p in parts):
+        abort(404)
     full = ROOT / filename
     if full.is_file():
         return send_from_directory(ROOT, filename)

@@ -466,3 +466,30 @@ section{ padding:120px 48px; max-width:1280px; margin:0 auto; }
   .summary-list{ grid-template-columns:130px 1fr; }
   .stepper{ overflow-x:auto; padding-bottom:20px; }
 }
+
+/* ===== Progetto UE ===== */
+.eu-page{ padding:48px 24px 100px; max-width:1048px; }
+.eu-logos{ background:#fff; width:100%; max-width:1000px; margin:0 auto; padding:24px; border-radius:4px; }
+.eu-logos img{ width:100%; height:auto; display:block; }
+.eu-text{ font-family:'Titillium Web', sans-serif; max-width:760px; margin:56px auto 0; }
+.eu-text h1{ font-weight:600; font-size:clamp(28px, 4.5vw, 44px); line-height:1.2; margin-bottom:28px; }
+.eu-text h2{ font-weight:600; font-size:20px; margin:40px 0 14px; }
+.eu-text p{ font-size:17px; line-height:1.7; margin-bottom:22px; }
+.eu-text .eu-statement{ color:var(--cream); font-weight:600; border-left:2px solid var(--gold); padding-left:18px; }
+.eu-text ul{ list-style:none; }
+.eu-text li{ padding:10px 0; border-bottom:1px solid var(--cream-15); color:var(--cream-70); overflow-wrap:anywhere; }
+
+.eu-footer{ display:flex; flex-direction:column; align-items:center; gap:12px; padding:28px 16px; border-top:1px solid var(--cream-15); text-align:center; }
+.eu-footer-logos{ display:block; background:#fff; padding:8px 12px; border-radius:4px; max-width:100%; }
+.eu-footer-logos img{ display:block; height:48px; width:auto; max-width:100%; object-fit:contain; }
+.eu-footer-text{ font-size:12px; color:var(--cream-70); text-decoration:underline; text-underline-offset:3px; }
+.eu-footer-text:hover{ color:var(--gold); }
+@media (max-width: 600px){
+  .eu-page{ padding:24px 8px 72px; }
+  .eu-logos{ padding:14px 6px; }
+  .eu-text{ margin-top:40px; padding:0 12px; }
+  .eu-footer{ padding:24px 0; }
+  .eu-footer-logos{ width:100%; padding:8px 4px; border-radius:0; }
+  .eu-footer-logos img{ width:100%; height:auto; }
+  .eu-footer-text{ padding:0 16px; }
+}
