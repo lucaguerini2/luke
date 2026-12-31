@@ -12,6 +12,12 @@
 
   const state = { orario: null, vini: null, esperienza: null };
 
+  // Niente date passate (fuso di Roma, formato AAAA-MM-GG)
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+  form.dataInizio.min = today;
+  form.dataFine.min = today;
+  form.dataInizio.addEventListener('change', () => { form.dataFine.min = form.dataInizio.value || today; });
+
   function showStep(n) {
     current = n;
     steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === n));
@@ -32,9 +38,12 @@
       const nome = form.nome.value.trim();
       const email = form.email.value.trim();
       if (!nome || !email) { alert('Inserisci nome ed email per continuare.'); return false; }
+      if (!form.email.checkValidity()) { alert('Controlla l\'indirizzo email.'); return false; }
     }
     if (n === 2) {
       if (!form.dataInizio.value) { alert('Seleziona una data di inizio.'); return false; }
+      if (form.dataInizio.value < today) { alert('La data di inizio è già passata.'); return false; }
+      if (form.dataFine.value && form.dataFine.value < form.dataInizio.value) { alert('La data di fine è precedente a quella di inizio.'); return false; }
       if (!state.orario) { alert('Seleziona un orario preferito.'); return false; }
       if (!form.luogo.value.trim()) { alert('Inserisci il luogo dell\'evento.'); return false; }
     }
@@ -105,7 +114,14 @@
       ['Note', form.note.value || '—'],
     ];
     const list = document.getElementById('summary-list');
-    list.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    list.textContent = '';
+    rows.forEach(([k, v]) => {
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = k;
+      dd.textContent = v;
+      list.append(dt, dd);
+    });
   }
 
   function buildPayload() {

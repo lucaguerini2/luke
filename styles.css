@@ -493,3 +493,26 @@ section{ padding:120px 48px; max-width:1280px; margin:0 auto; }
   .eu-footer-logos img{ width:100%; height:auto; }
   .eu-footer-text{ padding:0 16px; }
 }
+
+/* ===== Manutenzione ===== */
+.hero-title .eyebrow{ line-height:1.5; }
+.text-link{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.text-link:hover{ color:var(--gold); }
+.stepper{ padding:0 24px 22px; }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+@media (max-width: 600px){
+  .step-dot small{ display:none; }
+  .step-dot.active small{ display:block; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .ticker-track{ animation:none; }
+  .fade-in{ opacity:1; transform:none; transition:none; }
+}
+@media (max-width: 600px){
+  .hero-title .eyebrow{ letter-spacing:.16em; font-size:11px; }
+  .hero-location{ letter-spacing:.12em; font-size:12px; }
+}
+button.btn-outline, .form-nav button.btn-outline{ background:transparent; border:1px solid var(--cream-15); color:var(--cream); font-family:var(--font); cursor:pointer; }
+button.btn-outline:hover, .form-nav button.btn-outline:hover{ border-color:var(--gold); color:var(--gold); }
+button.btn-outline.btn-danger{ border-color:rgba(224,122,107,.4); color:#e07a6b; }

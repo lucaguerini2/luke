@@ -14,46 +14,143 @@
 <meta property="og:url" content="https://privatecheflucaguerini.com/portfolio.html">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<noscript><style>.fade-in{opacity:1;transform:none}</style></noscript>
+<meta property="og:site_name" content="Luca Guerini — Private Chef">
+<meta property="og:locale" content="it_IT">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Luca Guerini — Private Chef",
-  "image": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/8e1110069_IMG_7342_1.jpg",
-  "url": "https://privatecheflucaguerini.com/",
-  "telephone": "+393451630070",
-  "priceRange": "€€€",
-  "address": { "@type": "PostalAddress", "addressLocality": "Milano", "addressRegion": "MI", "addressCountry": "IT" },
-  "areaServed": [
-    { "@type": "City", "name": "Milano" },
-    { "@type": "City", "name": "Monza" },
-    { "@type": "Place", "name": "Brianza" },
-    { "@type": "City", "name": "Como" },
-    { "@type": "City", "name": "Cernobbio" },
-    { "@type": "City", "name": "Bellagio" },
-    { "@type": "City", "name": "Tremezzina" },
-    { "@type": "Place", "name": "Lago di Como" },
-    { "@type": "City", "name": "Lecco" },
-    { "@type": "City", "name": "Bergamo" }
-  ],
-  "sameAs": ["https://instagram.com/lucaguerini.i"]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LocalBusiness",
+   "@id": "https://privatecheflucaguerini.com/#business",
+   "name": "Luca Guerini — Private Chef",
+   "alternateName": "Private Chef di Luca Guerini",
+   "description": "Chef privato a domicilio per cene private, catering, masterclass e meal prep, con laboratorio di produzione gastronomica a Giussano (MB).",
+   "url": "https://privatecheflucaguerini.com/",
+   "image": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/8e1110069_IMG_7342_1.jpg",
+   "logo": "https://privatecheflucaguerini.com/assets/favicon-192.png",
+   "telephone": "+393451630070",
+   "priceRange": "€€€",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Milano",
+    "addressRegion": "MI",
+    "addressCountry": "IT"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Milano"
+    },
+    {
+     "@type": "City",
+     "name": "Monza"
+    },
+    {
+     "@type": "City",
+     "name": "Giussano"
+    },
+    {
+     "@type": "City",
+     "name": "Como"
+    },
+    {
+     "@type": "City",
+     "name": "Cernobbio"
+    },
+    {
+     "@type": "City",
+     "name": "Bellagio"
+    },
+    {
+     "@type": "City",
+     "name": "Tremezzina"
+    },
+    {
+     "@type": "City",
+     "name": "Lecco"
+    },
+    {
+     "@type": "City",
+     "name": "Bergamo"
+    },
+    {
+     "@type": "Place",
+     "name": "Brianza"
+    },
+    {
+     "@type": "Place",
+     "name": "Lago di Como"
+    }
+   ],
+   "founder": {
+    "@id": "https://privatecheflucaguerini.com/#luca"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servizi",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Cena privata a domicilio",
+       "description": "Menu degustazione personalizzato servito a casa, da 2 a 12 ospiti."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Catering",
+       "description": "Eventi aziendali, matrimoni e ricorrenze, dalla mise en place al servizio."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Masterclass di cucina",
+       "description": "Esperienza educativa e conviviale nell'ambiente del cliente."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Meal prep per atleti",
+       "description": "Pasti settimanali ad alto contenuto proteico, porzionati ed etichettati."
+      }
+     }
+    ]
+   },
+   "sameAs": [
+    "https://instagram.com/lucaguerini.i"
+   ]
+  }
+ ]
 }
 </script>
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo"><img src="logo.png?v=7" alt="Luca Guerini — Private Chef"></a>
+  <a href="/" class="logo"><img src="logo.png?v=7" alt="Luca Guerini — Private Chef"></a>
   <nav class="main-nav">
-    <a href="index.html">The Experience</a>
+    <a href="/">The Experience</a>
     <a href="portfolio.html" class="active">Portfolio</a>
     <a href="percorso.html">Il Percorso</a>
     <a href="reserve.html">Reserve</a>
   </nav>
   <a href="reserve.html" class="btn btn-outline header-cta">Book Now</a>
-  <button class="menu-toggle" aria-label="Toggle menu">
+  <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </header>
@@ -73,62 +170,62 @@
   </section>
 
   <section class="portfolio-grid fade-in">
-    <a href="#" class="dish-card" data-cat="antipasto">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/8e1110069_IMG_7342_1.jpg" alt="Caviale / Crema / Pino">
+    <div class="dish-card" data-cat="antipasto">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/8e1110069_IMG_7342_1.jpg" alt="Caviale / Crema / Pino">
       <div class="dish-info"><span class="dish-cat">Antipasto</span><span class="dish-name">Caviale / Crema / Pino</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="antipasto">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/61920a535_IMG_8336.jpg" alt="Ravanello / Fiore">
+    </div>
+    <div class="dish-card" data-cat="antipasto">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/61920a535_IMG_8336.jpg" alt="Ravanello / Fiore">
       <div class="dish-info"><span class="dish-cat">Antipasto</span><span class="dish-name">Ravanello / Fiore</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="antipasto">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/a332b4f01_IMG_4552.jpg" alt="Acciughe / Burro / Pane">
+    </div>
+    <div class="dish-card" data-cat="antipasto">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/a332b4f01_IMG_4552.jpg" alt="Acciughe / Burro / Pane">
       <div class="dish-info"><span class="dish-cat">Antipasto</span><span class="dish-name">Acciughe / Burro / Pane</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="primo">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/abbb963cd_IMG_7587.jpg" alt="Paccheri / Pomodoro / Fior di Latte">
+    </div>
+    <div class="dish-card" data-cat="primo">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/abbb963cd_IMG_7587.jpg" alt="Paccheri / Pomodoro / Fior di Latte">
       <div class="dish-info"><span class="dish-cat">Primo</span><span class="dish-name">Paccheri / Pomodoro / Fior di Latte</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="primo">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/d42012975_IMG_7440.jpg" alt="Paccheri / Padella di Rame">
+    </div>
+    <div class="dish-card" data-cat="primo">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/d42012975_IMG_7440.jpg" alt="Paccheri / Padella di Rame">
       <div class="dish-info"><span class="dish-cat">Primo</span><span class="dish-name">Paccheri / Padella di Rame</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/0fceb9591_IMG_0279.jpg" alt="Piccione / Tartufo / Cavolo Nero">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/0fceb9591_IMG_0279.jpg" alt="Piccione / Tartufo / Cavolo Nero">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Piccione / Tartufo / Cavolo Nero</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/e95fc5f45_IMG_2700.jpg" alt="Brasato / Crema / Spezie">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69aeb9b4da33ce56a7665fe8/e95fc5f45_IMG_2700.jpg" alt="Brasato / Crema / Spezie">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Brasato / Crema / Spezie</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="antipasto">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/fbee105c2_dsc_6981_53687982957_o.jpg" alt="Bouchée / Petali / Tartufo">
+    </div>
+    <div class="dish-card" data-cat="antipasto">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/fbee105c2_dsc_6981_53687982957_o.jpg/v1/fit/w_1000,h_1400,q_80/fbee105c2_dsc_6981_53687982957_o.jpg" alt="Bouchée / Petali / Tartufo">
       <div class="dish-info"><span class="dish-cat">Antipasto</span><span class="dish-name">Bouchée / Petali / Tartufo</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="pane">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/4b92777fd_IMG_9712.JPG" alt="Pane Madre Naturale">
+    </div>
+    <div class="dish-card" data-cat="pane">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/4b92777fd_IMG_9712.JPG/v1/fit/w_1000,h_1400,q_80/4b92777fd_IMG_9712.JPG" alt="Pane Madre Naturale">
       <div class="dish-info"><span class="dish-cat">Pane</span><span class="dish-name">Pane Madre Naturale</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="antipasto">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/24451e504_IMG_9746.JPG" alt="Tartare / Guscio / Impiattamento">
+    </div>
+    <div class="dish-card" data-cat="antipasto">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/24451e504_IMG_9746.JPG/v1/fit/w_1000,h_1400,q_80/24451e504_IMG_9746.JPG" alt="Tartare / Guscio / Impiattamento">
       <div class="dish-info"><span class="dish-cat">Antipasto</span><span class="dish-name">Tartare / Guscio / Impiattamento</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/7b511a341_IMG_9741.JPG" alt="Pesce / Prugna / Salsa Dorata">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/7b511a341_IMG_9741.JPG/v1/fit/w_1000,h_1400,q_80/7b511a341_IMG_9741.JPG" alt="Pesce / Prugna / Salsa Dorata">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Pesce / Prugna / Salsa Dorata</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/ebfceb497_IMG_9709.JPG" alt="Maiale / Salsa Erbe / Pane">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/ebfceb497_IMG_9709.JPG/v1/fit/w_1000,h_1400,q_80/ebfceb497_IMG_9709.JPG" alt="Maiale / Salsa Erbe / Pane">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Maiale / Salsa Erbe / Pane</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/cffe23610_IMG_9711.JPG" alt="Tender / Barbabietola / Petali">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/cffe23610_IMG_9711.JPG/v1/fit/w_1000,h_1400,q_80/cffe23610_IMG_9711.JPG" alt="Tender / Barbabietola / Petali">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Tender / Barbabietola / Petali</span></div>
-    </a>
-    <a href="#" class="dish-card" data-cat="secondo">
-      <img src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/d4db9cc2e_IMG_9745.JPG" alt="Branzino / Bok Choy / Emulsione">
+    </div>
+    <div class="dish-card" data-cat="secondo">
+      <img loading="lazy" decoding="async" src="https://media.base44.com/images/public/69aeb9b4da33ce56a7665fe8/d4db9cc2e_IMG_9745.JPG/v1/fit/w_1000,h_1400,q_80/d4db9cc2e_IMG_9745.JPG" alt="Branzino / Bok Choy / Emulsione">
       <div class="dish-info"><span class="dish-cat">Secondo</span><span class="dish-name">Branzino / Bok Choy / Emulsione</span></div>
-    </a>
+    </div>
   </section>
 
   <section class="cta-band fade-in">
@@ -154,7 +251,7 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
-<script src="portfolio.js"></script>
+<script src="script.js?v=9"></script>
+<script src="portfolio.js?v=9"></script>
 </body>
 </html>

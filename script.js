@@ -7,16 +7,21 @@ const io = new IntersectionObserver((entries) => {
       io.unobserve(entry.target);
     }
   });
-}, { threshold: 0.15 });
+}, { rootMargin: '0px 0px -60px 0px' });
 fadeEls.forEach(el => io.observe(el));
 
 // FAQ accordion
 document.querySelectorAll('.faq-item').forEach(item => {
   const btn = item.querySelector('.faq-q');
+  btn.setAttribute('aria-expanded', 'false');
   btn.addEventListener('click', () => {
     const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+    document.querySelectorAll('.faq-item.open').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
     if (!isOpen) item.classList.add('open');
+    btn.setAttribute('aria-expanded', String(!isOpen));
   });
 });
 
@@ -25,7 +30,8 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
 if (menuToggle) {
   menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('mobile-open');
+    const open = mainNav.classList.toggle('mobile-open');
+    menuToggle.setAttribute('aria-expanded', String(open));
   });
 }
 

@@ -211,7 +211,7 @@
     const card = document.createElement('div');
     card.className = 'booking-card';
 
-    const dateRange = b.data_fine ? `${b.data_inizio} → ${b.data_fine}` : b.data_inizio;
+    const dateRange = escapeHtml(b.data_fine ? `${b.data_inizio} → ${b.data_fine}` : b.data_inizio);
 
     card.innerHTML = `
       <div class="booking-card-head">
@@ -219,12 +219,12 @@
           <span class="booking-name">${escapeHtml(b.nome)}</span>
           <span class="status-badge status-${b.status}">${STATUS_LABEL[b.status] || b.status}</span>
         </div>
-        <span class="booking-date">${dateRange}${b.orario ? ' · ' + b.orario : ''}</span>
+        <span class="booking-date">${dateRange}${b.orario ? ' · ' + escapeHtml(b.orario) : ''}</span>
       </div>
       <dl class="booking-summary">
         <dt>Email</dt><dd>${escapeHtml(b.email || '—')}</dd>
         <dt>Telefono</dt><dd>${escapeHtml(b.telefono || '—')}</dd>
-        <dt>Ospiti</dt><dd>${b.ospiti || '—'}</dd>
+        <dt>Ospiti</dt><dd>${escapeHtml(b.ospiti || '—')}</dd>
         <dt>Luogo</dt><dd>${escapeHtml(b.luogo || '—')}</dd>
         <dt>Esperienza</dt><dd>${escapeHtml(b.esperienza || '—')}</dd>
         <dt>Vini</dt><dd>${escapeHtml(b.vini || '—')}</dd>

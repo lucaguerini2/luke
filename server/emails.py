@@ -1,4 +1,6 @@
 import os
+from html import escape
+
 import requests
 
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY")
@@ -32,6 +34,11 @@ def send_email(to, subject, html):
     except requests.RequestException as exc:
         print(f"[emails] Eccezione invio a {to}: {exc}")
         return False
+
+
+def _safe(data):
+    """Neutralizza l'HTML nei dati inseriti dagli utenti."""
+    return {k: escape(v) if isinstance(v, str) else v for k, v in data.items()}
 
 
 def _row(label, value):
@@ -96,6 +103,7 @@ def _wrapper(title, intro, body_html, cta_label=None, cta_url=None):
 
 
 def owner_notification_email(b, admin_url=None):
+    b = _safe(b)
     return _wrapper(
         "Nuova richiesta di prenotazione",
         f"Hai ricevuto una nuova richiesta da <strong>{b.get('nome')}</strong>. Rivedi i dettagli e rispondi dal pannello prenotazioni.",
@@ -106,6 +114,7 @@ def owner_notification_email(b, admin_url=None):
 
 
 def client_receipt_email(b):
+    b = _safe(b)
     return _wrapper(
         "Abbiamo ricevuto la tua richiesta",
         f"Ciao {b.get('nome')}, grazie per aver richiesto un'esperienza con Luca Guerini. "
@@ -115,6 +124,7 @@ def client_receipt_email(b):
 
 
 def client_confirmed_email(b):
+    b = _safe(b)
     return _wrapper(
         "La tua prenotazione è confermata!",
         f"Ciao {b.get('nome')}, la tua richiesta è stata <strong>confermata</strong>. Non vediamo l'ora di cucinare per te. "
@@ -124,6 +134,7 @@ def client_confirmed_email(b):
 
 
 def client_rejected_email(b):
+    b = _safe(b)
     return _wrapper(
         "Aggiornamento sulla tua richiesta",
         f"Ciao {b.get('nome')}, purtroppo non è possibile confermare la tua richiesta per la data indicata. "
@@ -133,6 +144,7 @@ def client_rejected_email(b):
 
 
 def owner_review_notification_email(review, admin_url=None):
+    review = _safe(review)
     stars = "★" * int(review.get("rating", 0)) + "☆" * (5 - int(review.get("rating", 0)))
     body = f"""
     <div style="border:1px solid #eee;border-radius:6px;padding:20px;">
